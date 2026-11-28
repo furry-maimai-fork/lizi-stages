@@ -17,7 +17,15 @@
 
 import { STAGES } from './data.mjs';
 
-const BASE = '/mods/builtin/lizi-stages/stages/';
+/*
+ * 舞台页面的基址：从**本模块自己的 URL** 推导，不能写死。
+ *
+ * 写死 /mods/builtin/… 只在「内置模组走 assets 直通」的宿主上成立。安卓这边
+ * （社区版 0.8）已经改成启动时把内置模组解压到 mods/<id>/ 的真实目录、再按用户模组
+ * 的路径加载（/mods/<id>/<digest>/client.mjs）——写死的基址在那里 404，
+ * 表现就是 68 个样式全部白屏。用 import.meta.url 推导两种形态都对。
+ */
+const BASE = new URL('./stages/', import.meta.url).href;
 /*
  * 频率：LIZI 原来是 tick 15Hz / live 8Hz。安卓 WebView 里每个 postMessage 都要跨
  * 一道 iframe 边界，68 款里有不少是重 canvas，消息一密就掉帧。页面内部本来就会
